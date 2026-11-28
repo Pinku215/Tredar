@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Odds Board — UI Practice</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    header {
+      background-color: #1e293b;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    .demo-badge {
+      background-color: #334155;
+      color: #f8fafc;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-left: 10px;
+    }
+
+    .balance-box {
+      background-color: #0f172a;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      font-size: 0.9rem;
+    }
+
+    .balance-box span {
+      color: #4ade80;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: #f8fafc;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 8px;
+    }
+
+    .match-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #293548;
+    }
+
+    .match-row:last-child {
+      border-bottom: none;
+    }
+
+    .teams {
+      font-weight: bold;
+      font-size: 0.98rem;
+    }
+
+    .match-meta {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .odds-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .odd-btn {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      min-width: 64px;
+      text-align: center;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .odd-btn:hover {
+      background-color: #0284c7;
+      border-color: #38bdf8;
+    }
+
+    .odd-label {
+      display: block;
+      font-size: 0.7rem;
+      color: #94a3b8;
+    }
+
+    .odd-val {
+      font-weight: bold;
+      font-size: 0.9rem;
+      color: #38bdf8;
+    }
+
+    .odd-btn:hover .odd-label,
+    .odd-btn:hover .odd-val {
+      color: #ffffff;
+    }
+
+    .slip-item {
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .slip-item .pick {
+      color: #38bdf8;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: #cbd5e1;
+    }
+
+    .summary-line strong {
+      color: #4ade80;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: #0369a1;
+    }
+
+    .disclaimer {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <span class="logo">DemoOdds</span>
+      <span class="demo-badge">UI Mockup Only</span>
+    </div>
+    <div class="balance-box">
+      Demo Credits: <span>1,000.00</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="section-title">Upcoming Matches</h2>
+
+      <div class="match-row">
+        <div>
+          <div class="teams">Mumbai Strikers vs Delhi Royals</div>
+          <div class="match-meta">Cricket • Today, 19:30</div>
+        </div>
+        <div class="odds-group">
+          <button class="odd-btn" type="button">
+            <span class="odd-label">1</span>
+            <span class="odd-val">1.85</span>
+          </button>
+          <button class="odd-btn" type="button">
+            <span class="odd-label">X</span>
+            <span class="odd-val">3.40</span>
+          </button>
+          <button class="odd-btn" type="button">
+            <span class="odd-label">2</span>
+            <span class="odd-val">2.10</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="match-row">
+        <div>
+          <div class="teams">Bengaluru FC vs Chennai United</div>
+          <div class="match-meta">Football • Tomorrow, 18:00</div>
+        </div>
+        <div class="odds-group">
+          <button class="odd-btn" type="button">
+            <span class="odd-label">1</span>
+            <span class="odd-val">2.25</span>
+          </button>
+          <button class="odd-btn" type="button">
+            <span class="odd-label">X</span>
+            <span class="odd-val">3.15</span>
+          </button>
+          <button class="odd-btn" type="button">
+            <span class="odd-label">2</span>
+            <span class="odd-val">2.90</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="match-row">
+        <div>
+          <div class="teams">Jaipur Warriors vs Pune Panthers</div>
+          <div class="match-meta">Kabaddi • Tomorrow, 20:00</div>
+        </div>
+        <div class="odds-group">
+          <button class="odd-btn" type="button">
+            <span class="odd-label">1</span>
+            <span class="odd-val">1.65</span>
+          </button>
+          <button class="odd-btn" type="button">
+            <span class="odd-label">X</span>
+            <span class="odd-val">4.20</span>
+          </button>
+          <button class="odd-btn" type="button">
+            <span class="odd-label">2</span>
+            <span class="odd-val">2.40</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2 class="section-title">Demo Bet Slip</h2>
+
+      <div class="slip-item">
+        <div>Mumbai Strikers vs Delhi Royals</div>
+        <div class="pick">Selection: Mumbai Strikers (1.85)</div>
+      </div>
+
+      <label for="stake-input">Stake (Demo Credits)</label>
+      <input id="stake-input" type="number" value="100" min="1" />
+
+      <div class="summary-line">
+        <span>Total Odds</span>
+        <span>1.85</span>
+      </div>
+      <div class="summary-line">
+        <span>Est. Return</span>
+        <strong>185.00</strong>
+      </div>
+
+      <button class="submit-btn" type="button">Place Demo Slip</button>
+      <p class="disclaimer">
+        For layout &amp; CSS demonstration only. No real wagering or payouts.
+      </p>
+    </aside>
+  </main>
+</body>
+</html>
